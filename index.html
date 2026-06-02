@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LSPD Kautionsrechner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="card">
+      <div class="badge">LSPD</div>
+      <p class="eyebrow">Los Santos Police Department</p>
+      <h1>Kautionsrechner</h1>
+      <p class="subtitle">Berechnung der Kaution anhand von Hafteinheiten und Geldstrafe.</p>
+
+      <form class="calculator" onsubmit="return false;">
+        <label for="he">
+          Hafteinheiten (HE)
+          <input id="he" type="number" min="0" step="1" placeholder="z. B. 25" inputmode="numeric" />
+        </label>
+
+        <label for="fine">
+          Geldstrafe ($)
+          <input id="fine" type="number" min="0" step="1" placeholder="z. B. 15000" inputmode="numeric" />
+        </label>
+
+        <div class="formula">1 HE = 2.000 $ + Geldstrafe</div>
+
+        <div class="result-box">
+          <span>Kaution gesamt</span>
+          <strong id="result">0 $</strong>
+        </div>
+
+        <button type="button" id="resetBtn">Zurücksetzen</button>
+      </form>
+
+      <div class="note">
+        <strong>Wichtige Notiz:</strong><br />
+        Die U-Haft wird bei Kautionsberechnung <u>NICHT</u> abgezogen. Die Kaution bezieht sich aus voller Strafe und voller Geldstrafe.
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
